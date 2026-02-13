@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4Pinzz Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    color:white;
+}
+
+/* BACKGROUND VIDEO */
+.bg-video{
+    position:fixed;
+    right:0;
+    bottom:0;
+    min-width:100%;
+    min-height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+/* LANDING */
+#landing{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:rgba(0,0,0,0.6);
+    text-align:center;
+}
+
+#landing h1{
+    font-size:40px;
+}
+
+#landing button{
+    padding:15px 35px;
+    font-size:18px;
+    background:purple;
+    border:none;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* LOADING */
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:rgba(0,0,0,0.8);
+}
+
+#loading h1{
+    font-size:60px;
+}
+
+/* HOME */
+#home{
+    display:none;
+    height:100vh;
+    padding-top:20px;
+    text-align:center;
+    background:rgba(0,0,0,0.6);
+}
+
+.social{
+    margin:15px;
+}
+
+.social a{
+    display:inline-block;
+    margin:5px;
+    padding:10px 15px;
+    border-radius:6px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.ig{ background:#E1306C; }
+.tt{ background:black; }
+.tele{ background:#0088cc; }
+
+.slider{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    min-width:320px;
+    background:rgba(0,0,0,0.85);
+    border-radius:15px;
+    padding:15px;
+    scroll-snap-align:center;
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card button{
+    margin-top:10px;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.order{ background:green; color:white; }
+.comment{ background:orange; color:white; }
+
+.slider::-webkit-scrollbar{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<video autoplay muted loop class="bg-video">
+    <source src="sasuke-background.mp4" type="video/mp4">
+</video>
+
+<!-- MUSIK -->
+<audio autoplay loop>
+    <source src="sasuke-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LANDING -->
+<div id="landing">
+    <h1>Welcome To 4Pinzz Store</h1>
+    <br>
+    <button onclick="masuk()">MASUK</button>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+    <h1 id="persen">0%</h1>
+</div>
+
+<!-- HOME -->
+<div id="home">
+
+    <h1>Produk Kami</h1>
+
+    <div class="social">
+        <a class="ig" href="https://instagram.com/4pinzzstore" target="_blank">Instagram</a>
+        <a class="tt" href="https://tiktok.com/@4pinzzstore" target="_blank">TikTok</a>
+        <a class="tele" href="https://t.me/+bvrWIU1oT95hOGE9" target="_blank">Telegram</a>
+    </div>
+
+    <div class="slider">
+
+        <div class="card">
+            <img src="sasuke1.jpg">
+            <h2>Jasbug</h2>
+            <button class="order" onclick="order('Bang mau order Jasbug')">ORDER</button>
+            <button class="comment" onclick="komentar('Jasbug')">KOMENTAR</button>
+        </div>
+
+        <div class="card">
+            <img src="sasuke2.jpg">
+            <h2>Jaslog</h2>
+            <button class="order" onclick="order('Bang mau order Jaslog')">ORDER</button>
+            <button class="comment" onclick="komentar('Jaslog')">KOMENTAR</button>
+        </div>
+
+        <div class="card">
+            <img src="sasuke3.jpg">
+            <h2>Beli Akun</h2>
+            <button class="order" onclick="order('Bang mau beli akun')">ORDER</button>
+            <button class="comment" onclick="komentar('Beli Akun')">KOMENTAR</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function masuk(){
+    document.getElementById("landing").style.display="none";
+    document.getElementById("loading").style.display="flex";
+
+    let p=0;
+    let load=setInterval(()=>{
+        p++;
+        document.getElementById("persen").innerText=p+"%";
+        if(p>=100){
+            clearInterval(load);
+            document.getElementById("loading").style.display="none";
+            document.getElementById("home").style.display="block";
+        }
+    },25);
+}
+
+function order(pesan){
+    let url="https://wa.me/6285545245631?text="+encodeURIComponent(pesan);
+    window.open(url,"_blank");
+}
+
+function komentar(produk){
+    alert("Silakan kirim komentar untuk produk " + produk);
+}
+</script>
+
+</body>
+</html>
